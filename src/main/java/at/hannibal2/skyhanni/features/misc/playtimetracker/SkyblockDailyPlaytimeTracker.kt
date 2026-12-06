@@ -20,7 +20,7 @@ import at.hannibal2.skyhanni.utils.compat.MinecraftCompat
 import at.hannibal2.skyhanni.utils.renderables.Renderable
 import at.hannibal2.skyhanni.utils.renderables.container.VerticalContainerRenderable.Companion.vertical
 import at.hannibal2.skyhanni.utils.renderables.primitives.text
-import org.lwjgl.glfw.GLFW
+import com.mojang.blaze3d.platform.InputConstants
 import java.time.LocalDate
 import kotlin.time.Duration.Companion.seconds
 
@@ -167,8 +167,8 @@ object SkyblockDailyPlaytimeTracker {
     @HandleEvent
     fun onKeyDown(event: KeyDownEvent) {
         val key = config.openGuiHotkey
-        if (key == GLFW.GLFW_KEY_UNKNOWN) return
-        if (event.keyCode != key) return
+        if (key == InputConstants.UNKNOWN) return
+        if (event.key != key) return
         if (MinecraftCompat.screen != null) return
         MinecraftCompat.screen = PlaytimeTrackerGui()
     }

@@ -200,7 +200,11 @@ object RareDropAnimation {
         if (config.playSound) SoundUtils.plingSound.playSound()
         if (config.showIgnoreHint) sendIgnoreHint(internalName, rarity, name)
         if (config.animationStyle == AnimationStyle.VANILLA) {
-            Minecraft.getInstance().gameRenderer.displayItemActivation(item)
+            //? if >= 26.3 {
+            Minecraft.getInstance().player?.displayItemActivation(item)
+            //?} else {
+            /*Minecraft.getInstance().gameRenderer.displayItemActivation(item)
+            *///?}
         } else {
             currentItem = item
             currentRarity = rarity

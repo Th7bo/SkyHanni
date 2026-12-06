@@ -4,7 +4,9 @@ import at.hannibal2.skyhanni.SkyHanniMod
 import at.hannibal2.skyhanni.api.event.HandleEvent
 import at.hannibal2.skyhanni.events.GuiRenderEvent
 import at.hannibal2.skyhanni.skyhannimodule.SkyHanniModule
-import at.hannibal2.skyhanni.utils.RenderUtils.renderStrings
+import at.hannibal2.skyhanni.utils.RenderUtils.renderRenderables
+import at.hannibal2.skyhanni.utils.renderables.Renderable
+import at.hannibal2.skyhanni.utils.renderables.primitives.text
 import at.hannibal2.skyhanni.utils.SkyBlockUtils
 
 /**
@@ -29,7 +31,7 @@ object SafariMissingDisplay {
     @HandleEvent(onlyOnSkyblock = true)
     private fun onRenderOverlay(event: GuiRenderEvent.GuiOverlayRenderEvent) {
         if (!isEnabled()) return
-        config.position.renderStrings(display, posLabel = "Safari Missing List")
+        config.position.renderRenderables(display.map { Renderable.text(it) }, posLabel = "Safari Missing List")
     }
 
     private fun isEnabled() = SkyBlockUtils.inSkyBlock && config.enabled && SafariDisplayUtils.showsHere()

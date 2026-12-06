@@ -3,7 +3,7 @@ package at.hannibal2.skyhanni.features.misc
 import at.hannibal2.skyhanni.SkyHanniMod
 import at.hannibal2.skyhanni.api.SkyBlockXPApi
 import at.hannibal2.skyhanni.api.event.HandleEvent
-import at.hannibal2.skyhanni.events.entity.EntityDisplayNameEvent
+import at.hannibal2.skyhanni.events.entity.EntityNameTagRenderEvent
 import at.hannibal2.skyhanni.skyhannimodule.SkyHanniModule
 import at.hannibal2.skyhanni.utils.NumberUtil.formatIntOrNull
 import at.hannibal2.skyhanni.utils.RegexUtils.findMatcher
@@ -28,7 +28,7 @@ object PlayerLevelNametagColor {
     )
 
     @HandleEvent(onlyOnSkyblock = true)
-    fun onRenderNametag(event: EntityDisplayNameEvent<Player>) {
+    fun onRenderNametag(event: EntityNameTagRenderEvent<Player>) {
         if (!config.colorInNametags) return
 
         val text = event.chatComponent.formattedTextCompat()

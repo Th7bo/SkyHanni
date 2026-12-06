@@ -1,6 +1,8 @@
 package at.hannibal2.skyhanni.features.misc.playtimetracker
 
 import at.hannibal2.skyhanni.SkyHanniMod
+import at.hannibal2.skyhanni.utils.InputKeys
+import com.mojang.blaze3d.platform.InputConstants
 import at.hannibal2.skyhanni.data.ProfileStorageData
 import at.hannibal2.skyhanni.utils.GuiRenderUtils
 import at.hannibal2.skyhanni.utils.compat.DrawContextUtils
@@ -161,8 +163,8 @@ class PlaytimeTrackerGui : SkyHanniBaseScreen() {
         }
     }
 
-    override fun onMouseClicked(originalMouseX: Int, originalMouseY: Int, mouseButton: Int) {
-        if (mouseButton != 0) return
+    override fun onMouseClicked(originalMouseX: Int, originalMouseY: Int, key: InputConstants.Key) {
+        if (key != InputKeys.MOUSE_BUTTON_LEFT) return
         val (mouseX, mouseY) = GuiScreenUtils.mousePos
         val l = width / 2 - w / 2
         if (mouseX < l + 5 || mouseX > l + w - 5) return
