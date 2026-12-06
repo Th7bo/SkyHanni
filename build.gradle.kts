@@ -580,3 +580,15 @@ repositories {
     mavenLocal()
     mavenCentral()
 }
+
+// Minecraft 26.2 now depends on Mojang's patched lwjgl-freetype (3.4.1-mojang-*), which only exists on
+// libraries.minecraft.net, but Loom resolves org.lwjgl from Maven Central only. Compile against the upstream
+// 3.4.1 release instead; the game ships its own LWJGL at runtime, so only the compile classpath is affected.
+configurations.configureEach {
+    resolutionStrategy.eachDependency {
+        if (requested.group == "org.lwjgl" && requested.version?.contains("-mojang-") == true) {
+            useVersion(requested.version!!.substringBefore("-mojang-"))
+            because("Mojang's patched LWJGL builds are not on Maven Central")
+        }
+    }
+}

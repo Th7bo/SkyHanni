@@ -23,15 +23,6 @@ allprojects {
         mavenCentral()
         mavenLocal()
 
-        // Mojang's patched LWJGL builds (e.g. lwjgl-freetype 3.4.1-mojang-*) only exist here,
-        // and Loom does not always route org.lwjgl to its own Mojang repository.
-        maven("https://libraries.minecraft.net") {
-            name = "Mojang LWJGL"
-            content {
-                includeGroup("org.lwjgl")
-            }
-        }
-
         // Fabric
         exclusiveContent {
             forRepository {
