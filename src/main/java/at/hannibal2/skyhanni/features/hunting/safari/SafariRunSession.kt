@@ -167,7 +167,7 @@ class SafariRunSession(val selfName: String, val startTime: SimpleTimeMark = Sim
             result.getOrPut(selfName) { mutableMapOf() }.addOrPut(critter.biome, 1)
         }
         val others = sortedMapOf<String, MutableMap<SafariBiome, Int>>()
-        for ((critter, byPlayer) in sharedCatches) {
+        for ([critter, byPlayer] in sharedCatches) {
             for (player in byPlayer.keys) {
                 others.getOrPut(player) { mutableMapOf() }.addOrPut(critter.biome, 1)
             }

@@ -9,6 +9,7 @@ import at.hannibal2.skyhanni.utils.render.item.SkyHanniGuiItemRenderState
 import at.hannibal2.skyhanni.utils.render.item.SkyHanniItemRenderCoordinator
 import at.hannibal2.skyhanni.utils.render.item.SkyHanniPipCoordinatorRenderer
 import at.hannibal2.skyhanni.utils.render.uniforms.SkyHanniChromaUniform
+import at.hannibal2.skyhanni.utils.render.uniforms.SkyHanniShapeData
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice
 import com.mojang.renderpearl.api.commands.RenderPass
@@ -27,6 +28,11 @@ import org.joml.Vector3f
 object GuiRendererHook {
     private val chromaUniform = SkyHanniChromaUniform()
     var chromaBufferSlice: GpuBufferSlice? = null
+
+    fun prepareUniforms() {
+        computeChromaBufferSlice()
+        uploadShapeData()
+    }
 
     fun computeChromaBufferSlice() {
         if (!SkyHanniMod.feature.gui.chroma.enabled.get()) return
@@ -56,10 +62,19 @@ object GuiRendererHook {
     private fun Int.toColorVector(): Vector3f =
         Vector3f(((this shr 16) and 0xFF) / 255f, ((this shr 8) and 0xFF) / 255f, (this and 0xFF) / 255f)
 
+    fun uploadShapeData() = SkyHanniShapeData.upload()
+    fun bindShapeData(renderPass: RenderPass) = SkyHanniShapeData.bind(renderPass)
+
     @JvmStatic
-    fun clearChromaUniforms() {
+    fun endFrame() {
+        SkyHanniShapeData.endFrame()
         chromaUniform.clear()
         chromaBufferSlice = null
+    }
+
+    fun bindUniforms(renderPass: RenderPass) {
+        insertChromaSetUniform(renderPass)
+        bindShapeData(renderPass)
     }
 
     // This 'should' be fine being injected into GuiRenderer's render pass since if the bound pipeline's shader doesn't
@@ -116,7 +131,7 @@ object GuiRendererHook {
         SkyHanniItemRenderCoordinator.preRenderAtlas(
             states,
             featureRenderDispatcher,
-            frameNumber
+            frameNumber,
         )
         renderer.clearPendingStates()
     }

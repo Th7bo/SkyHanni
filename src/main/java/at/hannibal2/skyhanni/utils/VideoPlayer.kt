@@ -104,7 +104,7 @@ class VideoPlayer(
 
     private fun getFrameIndexAt(elapsed: Duration): Int {
         var cumulative = Duration.ZERO
-        for ((i, frame) in frames.withIndex()) {
+        for ([i, frame] in frames.withIndex()) {
             cumulative += frame.delay
             if (elapsed < cumulative) return i
         }

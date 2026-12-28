@@ -37,7 +37,7 @@ object SafariShardValue {
 
     /** What a pile of shards is worth. Species with no price simply add nothing. */
     fun valueOf(shards: Map<SafariCritter, Int>, source: SafariPriceSource = config.priceSource): Long =
-        shards.entries.sumOf { (critter, amount) -> price(critter, source) * amount }.toLong()
+        shards.entries.sumOf { [critter, amount] -> price(critter, source) * amount }.toLong()
 
     fun valueOf(session: SafariRunSession?, source: SafariPriceSource = config.priceSource): Long =
         session?.let { valueOf(it.shards, source) } ?: 0L
@@ -46,7 +46,7 @@ object SafariShardValue {
     fun valueOf(run: SafariRunRecord, source: SafariPriceSource = config.priceSource): Long {
         if (!run.hasShardData()) return 0
         // A saved run holds species by name, so one dropped from the roster since is simply skipped.
-        return run.shards.entries.sumOf { (name, amount) ->
+        return run.shards.entries.sumOf { [name, amount] ->
             SafariCritter.byName(name)?.let { price(it, source) * amount } ?: 0.0
         }.toLong()
     }

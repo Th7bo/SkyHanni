@@ -81,7 +81,7 @@ object SafariProgressDisplay {
         if (config.showPerPlayer && session != null) {
             val perPlayer = session.uniquePerPlayer()
             if (perPlayer.size > 1) {
-                for ((player, counts) in perPlayer) {
+                for ([player, counts] in perPlayer) {
                     add("§b$player§8: §7${describe(counts)}")
                 }
             }

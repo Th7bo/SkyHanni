@@ -37,7 +37,7 @@ class LevelColorGui : SkyHanniBaseScreen() {
     }
 
     private fun drawTiers() {
-        SkyBlockXPApi.getLevelColorTiers().forEachIndexed { index, (range, rgb) ->
+        SkyBlockXPApi.getLevelColorTiers().forEachIndexed { index, [range, rgb] ->
             val column = if (index < columnSplit) 0 else 1
             val rowInColumn = if (column == 0) index else index - columnSplit
             val x = 12 + column * 180

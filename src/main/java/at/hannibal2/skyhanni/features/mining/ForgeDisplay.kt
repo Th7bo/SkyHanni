@@ -58,7 +58,7 @@ object ForgeDisplay {
         val storage = storage ?: return
 
         val newSlots = mutableMapOf<Int, ForgeProcess>()
-        for ((slot, item) in event.inventoryItems) {
+        for ([slot, item] in event.inventoryItems) {
             val internalName = item.getInternalNameOrNull() ?: continue
             for (line in item.getLore()) {
                 val time = timeRemainingPattern.matchMatcher(line.removeColor()) {

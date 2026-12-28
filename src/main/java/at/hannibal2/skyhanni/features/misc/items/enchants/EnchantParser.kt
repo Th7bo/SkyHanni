@@ -6,7 +6,6 @@ import at.hannibal2.skyhanni.config.ConfigManager
 import at.hannibal2.skyhanni.config.ConfigUpdaterMigrator
 import at.hannibal2.skyhanni.config.features.inventory.EnchantParsingConfig
 import at.hannibal2.skyhanni.events.ChatHoverEvent
-import at.hannibal2.skyhanni.events.ConfigLoadEvent
 import at.hannibal2.skyhanni.events.RepositoryReloadEvent
 import at.hannibal2.skyhanni.events.minecraft.ToolTipTextEvent
 import at.hannibal2.skyhanni.features.chroma.ChromaManager
@@ -114,7 +113,7 @@ object EnchantParser {
         this.enchants = event.getConstant<EnchantsJson>("Enchants")
     }
 
-    @HandleEvent(ConfigLoadEvent::class)
+    @HandleEvent
     fun onConfigLoad() {
         // Add observers to config options that would need us to mark cache dirty
         ConditionalUtils.onToggle(
@@ -204,7 +203,7 @@ object EnchantParser {
 
     private fun warnAaronMaxEnchant() {
         if (!PlatformUtils.isModInstalled("aaron-mod")) return
-        val aaron = OtherModsSettings.aaron()
+        val aaron = OtherModsSettings.aaron
 
         if (aaron.isEnabled("skyblock.enchantments.rainbowMaxEnchants")) {
             if (config.colorParsing.get()) {
@@ -227,7 +226,7 @@ object EnchantParser {
     }
 
     private fun removeAaronMaxEnchant() {
-        val aaron = OtherModsSettings.aaron()
+        val aaron = OtherModsSettings.aaron
         if (aaron.isEnabled("skyblock.enchantments.rainbowMaxEnchants")) {
             aaron.setBoolean("skyblock.enchantments.rainbowMaxEnchants", false)
             ChatUtils.chat("§aDisabled Aaron's Mod's Rainbow Max Enchants!")
@@ -460,7 +459,7 @@ object EnchantParser {
         var component = Component.empty()
 
         val lastElement = orderedEnchants.last
-        for ((i, orderedEnchant: FormattedEnchant) in orderedEnchants.withIndex()) {
+        for ([i, orderedEnchant] in orderedEnchants.withIndex()) {
             val notLastEnchantOnLine = (i % maxEnchantsPerLine != maxEnchantsPerLine - 1 && orderedEnchant != lastElement)
 
             component = component.append(
@@ -488,7 +487,7 @@ object EnchantParser {
         var component = Component.empty()
 
         val lastElement = orderedEnchants.last
-        for ((i, orderedEnchant: FormattedEnchant) in orderedEnchants.withIndex()) {
+        for ([i, orderedEnchant] in orderedEnchants.withIndex()) {
             val notLastEnchantOnLine = (i % 3 != 2 && orderedEnchant != lastElement)
 
             component = component.append(

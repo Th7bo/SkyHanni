@@ -62,10 +62,10 @@ object SafariFloorDrops {
         }
 
         val now = SimpleTimeMark.now()
-        for ((block, count) in strings) {
+        for ([block, count] in strings) {
             if (count == STRING_DISPLAYS) confirmed[block] = now
         }
-        confirmed.removeIf { (_, seen) -> seen.passedSince() > holdDuration }
+        confirmed.removeIf { [_, seen] -> seen.passedSince() > holdDuration }
     }
 
     /** Forgets a drop the player has just interacted with, without waiting for it to expire. */

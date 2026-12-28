@@ -135,7 +135,7 @@ object RareDropAnimation {
                 val rarityChar = group("rarityColor").first()
                 val rarity = LorenzRarity.getByColorCode(rarityChar)
                 val petName = group("item").trim().removeColor()
-                val (itemStack, internalName) = resolvePetStack(petName, rarity) ?: return
+                val [itemStack, internalName] = resolvePetStack(petName, rarity) ?: return
                 if (isSuppressed(itemStack, internalName)) return
                 triggerAnimation(itemStack, internalName, rarity, petName)
                 return
@@ -147,7 +147,7 @@ object RareDropAnimation {
                 val rarityChar = group("rarityColor").first()
                 val rarity = LorenzRarity.getByColorCode(rarityChar)
                 val petName = group("pet").trim().removeColor()
-                val (itemStack, internalName) = resolvePetStack(petName, rarity) ?: return
+                val [itemStack, internalName] = resolvePetStack(petName, rarity) ?: return
                 if (isSuppressed(itemStack, internalName)) return
                 triggerAnimation(itemStack, internalName, rarity, petName)
             }

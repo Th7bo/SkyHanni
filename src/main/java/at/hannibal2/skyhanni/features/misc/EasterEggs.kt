@@ -99,7 +99,7 @@ object EasterEggs {
     // Easter egg 5: play holy-ass when a Crystal Nucleus run ends with negative profit
     @HandleEvent(onlyOnSkyblock = true)
     fun onNucleusLootProfit(event: CrystalNucleusLootEvent) {
-        val lootValue = event.loot.entries.sumOf { (item, amount) -> item.getPrice() * amount }
+        val lootValue = event.loot.entries.sumOf { [item, amount] -> item.getPrice() * amount }
         val costs = CrystalNucleusApi.JUNGLE_KEY_ITEM.getPrice() +
             CrystalNucleusApi.getPrecursorRunPrice { it.getPrice() }
         if (lootValue - costs >= 0) return
@@ -109,7 +109,7 @@ object EasterEggs {
     // Easter egg 5 (cont.): play holy-ass when a Mineshaft Corpse is looted for negative profit
     @HandleEvent(onlyOnSkyblock = true)
     fun onCorpseLooted(event: CorpseLootedEvent) {
-        val lootValue = event.loot.sumOf { (name, amount) ->
+        val lootValue = event.loot.sumOf { [name, amount] ->
             if (name.removeColor().trim() == "Glacite Powder") 0.0
             else (fromItemNameOrNull(name)?.getPrice() ?: 0.0) * amount
         }

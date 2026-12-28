@@ -83,7 +83,7 @@ object SafariCommands {
             ChatUtils.chat("Nobody has caught anything yet this run.")
             return
         }
-        for ((player, counts) in perPlayer) {
+        for ([player, counts] in perPlayer) {
             val text = counts.entries.sortedByDescending { it.value }
                 .joinToString(", ") { "${it.key.displayName} ${it.value}" }
             ChatUtils.chat("§b$player§7: $text")

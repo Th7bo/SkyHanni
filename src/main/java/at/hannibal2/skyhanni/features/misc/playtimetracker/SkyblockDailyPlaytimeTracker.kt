@@ -63,7 +63,7 @@ object SkyblockDailyPlaytimeTracker {
     fun islandBreakdownFor(isoDate: String): List<Pair<String, Long>> {
         val islands = storage()?.islandSecondsByIsoDate?.get(isoDate).orEmpty()
         return islands.entries
-            .map { (key, secs) -> islandDisplayName(key) to secs }
+            .map { [key, secs] -> islandDisplayName(key) to secs }
             .sortedByDescending { it.second }
     }
 
@@ -144,7 +144,7 @@ object SkyblockDailyPlaytimeTracker {
             add(Renderable.text("§eSB play today: §f${formatSeconds(secs)}"))
             add(Renderable.text("§eAvg §7(${window}d): §f${formatSeconds(avg)}"))
             if (config.showMaxPlaytime) {
-                val (maxSecs, maxDate) = computeAllTimeMax()
+                val [maxSecs, maxDate] = computeAllTimeMax()
                 val dateSuffix = if (maxDate != null) " §7($maxDate)" else ""
                 add(Renderable.text("§eAll-time max: §f${formatSeconds(maxSecs)}$dateSuffix"))
             }

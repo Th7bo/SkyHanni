@@ -39,13 +39,13 @@ class PlaytimeTrackerGui : SkyHanniBaseScreen() {
 
     private fun buildRows(): List<ListRow> {
         val stor = ProfileStorageData.playerSpecific?.skyblockDailyPlaytime
-        val days = stor?.secondsByIsoDate.orEmpty().entries.mapNotNull { (key, secs) ->
+        val days = stor?.secondsByIsoDate.orEmpty().entries.mapNotNull { [key, secs] ->
             val date = runCatching { LocalDate.parse(key) }.getOrNull() ?: return@mapNotNull null
             date to secs
         }.sortedByDescending { it.first }
 
         return buildList {
-            for ((date, secs) in days) {
+            for ([date, secs] in days) {
                 val iso = date.toString()
                 val expanded = iso == expandedDate
                 val marker = if (expanded) "§8[-]" else "§8[+]"
@@ -67,7 +67,7 @@ class PlaytimeTrackerGui : SkyHanniBaseScreen() {
             return listOf(ListRow("   §8No island data recorded for this day."))
         }
         return buildList {
-            for ((island, secs) in breakdown) {
+            for ([island, secs] in breakdown) {
                 val time = SkyblockDailyPlaytimeTracker.formatSeconds(secs)
                 add(ListRow("   §7• §f$island §7— §f$time${percent(secs, daySeconds)}"))
             }
@@ -128,7 +128,7 @@ class PlaytimeTrackerGui : SkyHanniBaseScreen() {
             )
             if (config.showMaxPlaytime) {
                 yHeader += 11
-                val (maxSecs, maxDate) = SkyblockDailyPlaytimeTracker.computeAllTimeMax()
+                val [maxSecs, maxDate] = SkyblockDailyPlaytimeTracker.computeAllTimeMax()
                 val dateSuffix = if (maxDate != null) " §7($maxDate)" else ""
                 GuiRenderUtils.drawString(
                     "§eAll-time max: §f${SkyblockDailyPlaytimeTracker.formatSeconds(maxSecs)}$dateSuffix",
@@ -165,7 +165,7 @@ class PlaytimeTrackerGui : SkyHanniBaseScreen() {
 
     override fun onMouseClicked(originalMouseX: Int, originalMouseY: Int, key: InputConstants.Key) {
         if (key != InputKeys.MOUSE_BUTTON_LEFT) return
-        val (mouseX, mouseY) = GuiScreenUtils.mousePos
+        val [mouseX, mouseY] = GuiScreenUtils.mousePos
         val l = width / 2 - w / 2
         if (mouseX < l + 5 || mouseX > l + w - 5) return
         val innerTop = innerTop()

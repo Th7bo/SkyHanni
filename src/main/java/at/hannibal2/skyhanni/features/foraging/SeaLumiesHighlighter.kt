@@ -36,7 +36,7 @@ object SeaLumiesHighlighter {
 
     private fun minPickles(): Int = config.minPicklesPerBlock.coerceIn(1, 4)
 
-    @HandleEvent(SkyHanniTickEvent::class, onlyOnIsland = IslandType.GALATEA)
+    @HandleEvent(onlyOnIsland = IslandType.GALATEA)
     fun onTick(@Suppress("UNUSED_PARAMETER") event: SkyHanniTickEvent) {
         if (!config.enabled) {
             synchronized(targetLock) { targetBlocks.clear() }
@@ -55,7 +55,7 @@ object SeaLumiesHighlighter {
         )
         synchronized(targetLock) {
             targetBlocks.clear()
-            for ((loc, state) in found) {
+            for ([loc, state] in found) {
                 if (seaPickleCount(state) >= minPickles) {
                     targetBlocks.add(loc.roundToBlock())
                 }

@@ -4,7 +4,6 @@ import at.hannibal2.skyhanni.api.event.HandleEvent
 import at.hannibal2.skyhanni.data.IslandGraphs
 import at.hannibal2.skyhanni.data.IslandType
 import at.hannibal2.skyhanni.data.model.graph.GraphNode
-import at.hannibal2.skyhanni.events.IslandGraphReloadEvent
 import at.hannibal2.skyhanni.events.IslandJoinEvent
 import at.hannibal2.skyhanni.events.IslandLeaveEvent
 import at.hannibal2.skyhanni.skyhannimodule.SkyHanniModule
@@ -79,7 +78,7 @@ object SafariAreaApi {
     private fun nearestNodeBiome(location: LorenzVec): SafariBiome? {
         var best: SafariBiome? = null
         var bestDistance = MAX_NODE_DISTANCE * MAX_NODE_DISTANCE
-        for ((node, biome) in nodeBiomes) {
+        for ([node, biome] in nodeBiomes) {
             val distance = node.position.distanceSq(location)
             if (distance >= bestDistance) continue
             bestDistance = distance
@@ -88,7 +87,7 @@ object SafariAreaApi {
         return best
     }
 
-    @HandleEvent(IslandGraphReloadEvent::class, onlyOnIsland = IslandType.SAFARI)
+    @HandleEvent(onlyOnIsland = IslandType.SAFARI)
     private fun onIslandGraphReload() {
         buildBiomeMap()
     }
@@ -108,7 +107,7 @@ object SafariAreaApi {
         // The graph stores every edge once; walking outwards from the area nodes needs both directions of it.
         val adjacency = mutableMapOf<GraphNode, MutableMap<GraphNode, Double>>()
         for (node in graph) {
-            for ((neighbour, weight) in node.neighbors) {
+            for ([neighbour, weight] in node.neighbors) {
                 adjacency.getOrPut(node) { mutableMapOf() }[neighbour] = weight
                 adjacency.getOrPut(neighbour) { mutableMapOf() }[node] = weight
             }
@@ -122,10 +121,10 @@ object SafariAreaApi {
         }
 
         while (queue.isNotEmpty()) {
-            val (node, distance) = queue.poll()
+            val [node, distance] = queue.poll()
             if (distance > distances.getOrDefault(node, Double.MAX_VALUE)) continue
             val biome = biomes[node] ?: continue
-            for ((neighbour, weight) in adjacency[node].orEmpty()) {
+            for ([neighbour, weight] in adjacency[node].orEmpty()) {
                 val next = distance + weight
                 if (next >= distances.getOrDefault(neighbour, Double.MAX_VALUE)) continue
                 distances[neighbour] = next

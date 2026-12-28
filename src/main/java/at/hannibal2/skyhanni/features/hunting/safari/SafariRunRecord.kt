@@ -66,10 +66,10 @@ class SafariRunRecord {
             started = session.startTime.toMillis()
             ended = session.lastEventTime.toMillis()
             self = session.selfName
-            session.ownCatchCounts().forEach { (critter, count) -> own[critter.displayName] = count }
-            session.sharedCatchCounts().forEach { (critter, count) -> shared[critter.displayName] = count }
-            session.attemptCounts().forEach { (critter, count) -> attempts[critter.displayName] = count }
-            session.shards.forEach { (critter, count) -> shards[critter.displayName] = count }
+            session.ownCatchCounts().forEach { [critter, count] -> own[critter.displayName] = count }
+            session.sharedCatchCounts().forEach { [critter, count] -> shared[critter.displayName] = count }
+            session.attemptCounts().forEach { [critter, count] -> attempts[critter.displayName] = count }
+            session.shards.forEach { [critter, count] -> shards[critter.displayName] = count }
             ownShards = session.ownShards
             totalShards = session.totalShards()
         }

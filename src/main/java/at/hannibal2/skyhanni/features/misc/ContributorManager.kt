@@ -52,7 +52,7 @@ object ContributorManager {
         private set(value) {
             field = value
             namesToUuid = value.entries
-                .mapNotNull { (uuid, entry) ->
+                .mapNotNull { [uuid, entry] ->
                     entry.displayName?.let { it to uuid }
                 }
                 .toMap()
@@ -100,7 +100,7 @@ object ContributorManager {
     @HandleEvent
     private fun onRepoReload(event: RepositoryReloadEvent) = repoReloadCoroutine.launch {
         val map = event.getConstantAsync<ContributorsJson>("ContributorList").contributors.toMutableMap()
-        for ((uuid, entry) in additionalContributors) {
+        for ([uuid, entry] in additionalContributors) {
             map.putIfAbsent(uuid, entry)
         }
 

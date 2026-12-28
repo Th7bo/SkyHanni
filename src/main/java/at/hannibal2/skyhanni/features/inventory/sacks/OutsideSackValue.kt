@@ -4,10 +4,6 @@ import at.hannibal2.skyhanni.SkyHanniMod
 import at.hannibal2.skyhanni.api.event.HandleEvent
 import at.hannibal2.skyhanni.config.features.inventory.sacks.OutsideSackValueConfig.PriceSourceEntry
 import at.hannibal2.skyhanni.data.SackApi
-import at.hannibal2.skyhanni.events.ConfigLoadEvent
-import at.hannibal2.skyhanni.events.InventoryOpenEvent
-import at.hannibal2.skyhanni.events.ProfileJoinEvent
-import at.hannibal2.skyhanni.events.SackChangeEvent
 import at.hannibal2.skyhanni.events.SecondPassedEvent
 import at.hannibal2.skyhanni.features.inventory.bazaar.BazaarApi.isBazaarItem
 import at.hannibal2.skyhanni.skyhannimodule.SkyHanniModule
@@ -58,7 +54,7 @@ object OutsideSackValue {
         )
     }
 
-    @HandleEvent(ConfigLoadEvent::class)
+    @HandleEvent
     private fun onConfigLoad() {
         ConditionalUtils.onToggle(config.priceSource) {
             update()
@@ -72,13 +68,13 @@ object OutsideSackValue {
         }
     }
 
-    @HandleEvent(SackChangeEvent::class)
-    fun onSackChange() {
+    @HandleEvent
+    private fun onSackChange() {
         update()
     }
 
-    @HandleEvent(InventoryOpenEvent::class)
-    fun onInventoryOpen() {
+    @HandleEvent
+    private fun onInventoryOpen() {
         if (advanced) {
             advanced = false
             reset()
@@ -90,8 +86,8 @@ object OutsideSackValue {
         update()
     }
 
-    @HandleEvent(ProfileJoinEvent::class)
-    fun onProfileJoin() {
+    @HandleEvent
+    private fun onProfileJoin() {
         advanced = false
         reset()
     }
@@ -105,7 +101,7 @@ object OutsideSackValue {
     }
 
     private fun createAdvancedDisplay(): List<Renderable> {
-        val (label, data) = calculateData()
+        val [label, data] = calculateData()
         val result = buildList {
             add(
                 Renderable.clickable(
@@ -152,7 +148,7 @@ object OutsideSackValue {
     }
 
     private fun createSimpleDisplay(): List<Renderable> {
-        val (label, data) = calculateData()
+        val [label, data] = calculateData()
         return listOf(
             Renderable.clickable(
                 Renderable.text(label),
@@ -204,7 +200,7 @@ object OutsideSackValue {
 
     private fun calculateData(): Pair<String, List<SackData>> {
         val sackForItem = mutableMapOf<NeuInternalName, String>()
-        for ((name, items) in SackApi.sacks) {
+        for ([name, items] in SackApi.sacks) {
             for (item in items) {
                 sackForItem[item] = name
             }
@@ -216,7 +212,7 @@ object OutsideSackValue {
         val amountPerSack = mutableMapOf<String, Long>()
         val itemPricesPerSack = mutableMapOf<String, MutableMap<NeuInternalName, MinMaxNumber>>()
 
-        for ((internalName, data) in SackApi.sackData) {
+        for ([internalName, data] in SackApi.sackData) {
             val amount = data.amount
             if (amount == 0) continue
 
@@ -231,7 +227,7 @@ object OutsideSackValue {
         }
 
         val sacks = mutableListOf<SackData>()
-        for ((sack, sackPrice) in pricePerSack.entries.sortedByDescending { it.value.min }) {
+        for ([sack, sackPrice] in pricePerSack.entries.sortedByDescending { it.value.min }) {
             val itemPrices = itemPricesPerSack[sack] ?: continue
             val lore = mutableListOf<String>()
             val name = "§a$sack Sack"
@@ -240,7 +236,7 @@ object OutsideSackValue {
             lore.add(sackAmount.formatItemAmount())
             lore.add("")
             val itemNames = mutableListOf<String>()
-            for ((item, price) in itemPrices.entries.sortedByDescending { it.value.min }) {
+            for ([item, price] in itemPrices.entries.sortedByDescending { it.value.min }) {
                 val amount = SackApi.sackData[item]?.amount ?: error("no amount for $item")
                 lore.add("${item.getNumberedName(amount)}§8: ${price.format()}")
                 itemNames.add(item.repoItemName.removeColor())

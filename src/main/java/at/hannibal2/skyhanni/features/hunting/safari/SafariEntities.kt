@@ -118,7 +118,7 @@ object SafariEntities {
         }
 
         hideyhoLocation = hideyho
-        return labels.map { (label, critter, sparkling) ->
+        return labels.map { [label, critter, sparkling] ->
             Sighting(critter, label, nearestMob(candidates, label), sparkling)
         }
     }

@@ -128,7 +128,7 @@ class SafariRunScreen : SkyHanniBaseScreen() {
             val perPlayer = session.uniquePerPlayer()
             if (perPlayer.size > 1) {
                 add("§6Per player")
-                for ((player, counts) in perPlayer) {
+                for ([player, counts] in perPlayer) {
                     val text = counts.entries.sortedByDescending { it.value }
                         .joinToString(", ") { "${it.key.displayName} ${it.value}" }
                     add("§b$player§7: $text")

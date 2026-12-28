@@ -78,7 +78,7 @@ object SparklingNotifier {
 
     @HandleEvent(onlyOnIsland = SAFARI)
     private fun onSecondPassed() {
-        sparklingNametags.removeIf { (nametag, _) ->
+        sparklingNametags.removeIf { [nametag, _] ->
             !nametag.isAlive || SPARKLING_KEYWORD !in nametag.cleanName
         }
         // Retries mobs that had not loaded yet when their nametag showed up.
